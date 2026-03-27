@@ -27,6 +27,10 @@ func (r *TestCRDReconciler) SetupWithManager(mgr ctrl.Manager) error {
 		Complete(r)
 }
 
+// +kubebuilder:rbac:groups=test.ganekov.com,resources=testcrds,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=test.ganekov.com,resources=testcrds/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=test.ganekov.com,resources=testcrds/finalizers,verbs=update
+
 func (r *TestCRDReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 	obj := &testv1.TestCRD{}
 	err := r.Get(ctx, req.NamespacedName, obj)
