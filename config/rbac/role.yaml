@@ -1,0 +1,32 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - test.ganekov.com
+  resources:
+  - testcrds
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - test.ganekov.com
+  resources:
+  - testcrds/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - test.ganekov.com
+  resources:
+  - testcrds/status
+  verbs:
+  - get
+  - patch
+  - update

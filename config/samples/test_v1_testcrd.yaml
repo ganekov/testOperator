@@ -1,0 +1,10 @@
+apiVersion: test.ganekov.com/v1
+kind: TestCRD
+metadata:
+  labels:
+    app.kubernetes.io/name: testoperator
+    app.kubernetes.io/managed-by: kustomize
+  name: testcrd-sample2
+spec:
+  text: "Hello world!!!2"
+  delaySeconds: 5
